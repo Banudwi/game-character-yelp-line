@@ -18,7 +18,18 @@ ENTRY = (
 )
 
 
+def validate_entry(entry: str) -> None:
+    """Enforce the bounty gate: one line, 1-199 characters."""
+    if not 1 <= len(entry) <= 199:
+        raise ValueError(
+            f"ENTRY must be 1-199 characters, got {len(entry)}"
+        )
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("ENTRY must be a single line")
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")

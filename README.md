@@ -11,9 +11,11 @@ controls them: a one-star rating, one concrete bad habit, and a sting.
 
 ## How it works
 
-`main.py` (harness `program/v1`) writes the entry above — 139 characters,
-one line, UTF-8 — to `$MAKEFUN_OUTPUT_DIR/entry.txt`, falling back to
-`/output/entry.txt`, and prints it to stdout. Run it with:
+`main.py` (harness `program/v1`) validates the entry first — it must be
+1-199 characters and a single line, otherwise it raises `ValueError` —
+then writes the entry above — 139 characters, one line, UTF-8 — to
+`$MAKEFUN_OUTPUT_DIR/entry.txt`, falling back to `/output/entry.txt`,
+and prints it to stdout. Run it with:
 
 ```sh
 python3 main.py
